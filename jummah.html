@@ -61,11 +61,20 @@ main{max-width:640px}
 #list a{border:1px solid #0b3d2e;border-radius:999px;padding:8px 14px;color:#0b3d2e;font-weight:600;text-decoration:none}
 #list a:hover{background:#0b3d2e;color:#fff}
 @media(max-width:420px){#list li{gap:8px;padding:12px 10px}#list h2{font-size:1rem}#list a{padding:6px 10px}}
+/* Aligned columns: name, time, map */
+.cols,#list li{display:grid;grid-template-columns:minmax(0,1fr) 92px 58px;column-gap:10px;align-items:center;padding:12px}
+.cols{background:#e8efeb;font-weight:700;font-size:.9rem;color:#0b3d2e;padding-block:8px}
+.cols span+span{text-align:center}
+.times{grid-template-columns:26px 1fr;justify-content:stretch;column-gap:6px;border-inline:1px solid #dde4e0;padding:0 8px;align-self:stretch;align-content:center}
+.times small{text-align:left;font-size:.75rem}
+.times b{text-align:right;font-size:1.2rem}
+#list a{text-align:center;padding:7px 0}
 </style>
 </head>
 <body>
 <main>
   <header><a class="home" href="./">‹ Home</a><h1>Jumu’ah in Windsor</h1><p id="date"></p></header>
+  <div class="cols"><span>Masjid</span><span>Time</span><span>Map</span></div>
   <ul id="list"></ul>
   <p id="status" aria-live="polite">Loading times…</p>
 </main>
