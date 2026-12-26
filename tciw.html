@@ -81,7 +81,7 @@ function render(){
   const now = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Toronto",weekday:"long",month:"long",day:"numeric"}).format(new Date());
   $("date").textContent = now;
 
-  const s = rows.findIndex(r => r[0]?.toLowerCase() === "imsak");
+  const s = rows.findIndex(r => r[0]?.toLowerCase() === "Fajr Begins");
   $("sun").replaceChildren(...(s < 0 ? [] : rows[s].map((name,i) => {
     const d = el("div", name); d.append(el("b", rows[s+1]?.[i] || "–")); return d;
   })));
