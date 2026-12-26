@@ -50,13 +50,17 @@ tbody th{border-radius:12px 0 0 12px}
 tbody td:last-child{border-radius:0 12px 12px 0}
 tr.next th,tr.next td{background:#0b3d2e}
 td{white-space:nowrap}
-#list{list-style:none;padding:8px 12px}
-#list li{background:#f4f7f5;border-radius:14px;padding:14px;margin-bottom:10px}
-#list h2{font-size:1.15rem;color:#0b3d2e}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.chips span{background:#fff;border:1px solid #e6cd8a;border-radius:10px;padding:4px 14px;text-align:center;font-size:.85rem}
-.chips b{display:block;font-size:1.35rem}
-#list a{font-weight:600;color:#17604a}
+main{max-width:640px}
+#list{list-style:none}
+#list li{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:14px 16px;border-bottom:1px solid #e1e8e4}
+#list li:nth-child(even){background:#f6f8f7}
+#list h2{font-size:1.1rem;line-height:1.25;color:#0f172a}
+.times{display:grid;grid-template-columns:auto auto;gap:2px 8px;align-items:baseline;justify-content:end;font-variant-numeric:tabular-nums}
+.times small{color:#64748b;text-align:right}
+.times b{font-size:1.25rem;color:#0b3d2e;text-align:right;white-space:nowrap}
+#list a{border:1px solid #0b3d2e;border-radius:999px;padding:8px 14px;color:#0b3d2e;font-weight:600;text-decoration:none}
+#list a:hover{background:#0b3d2e;color:#fff}
+@media(max-width:420px){#list li{gap:8px;padding:12px 10px}#list h2{font-size:1rem}#list a{padding:6px 10px}}
 </style>
 </head>
 <body>
@@ -86,15 +90,16 @@ function render(rows){
   const start = rows.findIndex(r => r[0] === "Masjid Name");
   if(start < 0) throw new Error("heading not found");
   $("list").replaceChildren(...rows.slice(start+1).filter(r => r.length > 1).map(([name, times]) => {
-    const li = document.createElement("li"), chips = el("div");
-    chips.className = "chips";
+    const li = document.createElement("li"), list = el("div");
+    list.className = "times";
     times.split("\n").forEach(line => {
-      const [label, time] = line.includes("-") ? line.split("-").map(v => v.trim()) : ["Jumu’ah", line.trim()];
-      const chip = el("span", label); chip.append(el("b", time)); chips.append(chip);
+      const [label, time] = line.includes("-") ? line.split("-").map(v => v.trim()) : ["", line.trim()];
+      list.append(el("small", label), el("b", time));
     });
-    const map = el("a", "Directions ›");
+    const map = el("a", "Map");
+    map.setAttribute("aria-label", "Map for " + name);
     map.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name + ", Ontario near Windsor");
-    li.append(el("h2", name), chips, map);
+    li.append(el("h2", name), list, map);
     return li;
   }));
   $("status").textContent = "";
