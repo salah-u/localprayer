@@ -78,7 +78,7 @@ function render(){
   const find = name => rows.find(r => r[0]?.toLowerCase() === name)?.[1];
   $("date").textContent = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Toronto",weekday:"long",month:"long",day:"numeric"}).format(new Date());
 
-  $("sun").replaceChildren(...[["Imsak","imsak"],["Sunrise","sunrise"],["Sunset","sunset"]].map(([name,key]) => {
+  $("sun").replaceChildren(...[["Fajr Begins","Fajr Begins"],["Sunrise","sunrise"],["Sunset","sunset"]].map(([name,key]) => {
     const d = el("div", name); d.append(el("b", find(key) || "–")); return d;
   }));
 
