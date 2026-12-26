@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windsor, ON Prayer Times</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--green:#065f46;--muted:#475569;--line:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f8fafc;color:var(--ink);line-height:1.5;padding:16px}
+main{max-width:780px;margin:auto}
+header,.card{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 10px rgba(15,23,42,.05);padding:20px;margin-bottom:18px}
+header{text-align:center;padding:28px 20px 24px}
+h1{font-size:1.65rem;color:var(--green);margin-bottom:14px}
+p[lang=ar]{font-size:1.35rem;line-height:1.9;margin-bottom:6px}
+p[lang=ar].bismillah{font-size:1.05rem;color:var(--muted)}
+.translation{font-size:.9rem;color:var(--muted);max-width:560px;margin:8px auto 0}
+h2{font-size:1rem;color:var(--muted);text-align:center;margin-bottom:14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums}
+th{background:var(--green);color:#fff;padding:12px 10px}
+td{padding:12px 10px;border-bottom:1px solid var(--line)}
+tr:nth-child(even) td{background:#f1f5f9}
+#status{text-align:center;color:var(--muted);margin-top:8px}
+ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:600px){ul{grid-template-columns:repeat(3,1fr)}}
+li a,.quick a{display:flex;height:100%;align-items:center;justify-content:center;text-align:center;padding:13px 12px;background:var(--green);color:#fff;border:2px solid var(--green);border-radius:8px;font-weight:600;text-decoration:none}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.quick a{background:#fff;color:var(--green)}
+a:focus-visible{outline:3px solid #d97706;outline-offset:2px}
+footer{text-align:center;font-size:.85rem;color:var(--muted);padding:10px 0 20px}
+
+/* Refined look */
+body{font-family:"Source Sans 3",system-ui,sans-serif;background:#f3f5f4;font-size:1.05rem}
+header{background:#0b3d2e;color:#fff;border:0;border-bottom:4px solid #c9a44c;padding:32px 20px}
+h1{color:#fff;font-size:1.9rem;line-height:1.2;margin-bottom:18px}
+p[lang=ar],p[lang=ar].bismillah{font-family:"Amiri Quran","Amiri","Traditional Arabic",serif;font-weight:400;color:#fff;line-height:2.4;margin:0}
+p[lang=ar]{font-size:clamp(1.5rem,5.5vw,2rem)}
+p[lang=ar].bismillah{font-size:1.35rem;color:#e6cd8a}
+.translation{color:#d5e3dd;font-size:1rem;margin-top:12px}
+.card{box-shadow:none;border-color:#dde4e0}
+h2{color:#0b3d2e;font-size:1.25rem}
+th{background:#0b3d2e;font-weight:600}
+tr:nth-child(even) td{background:#f6f8f7}
+td{font-size:1.1rem}
+li a{background:#fff;color:#0b3d2e;border:1px solid #b9cbc2}
+li a:hover{background:#0b3d2e;color:#fff;border-color:#0b3d2e}
+.quick a{background:#0b3d2e;color:#fff;border-color:#0b3d2e}
+.quick a:hover{background:#14563f}
+a:focus-visible{outline-color:#c9a44c}
+#day,#tomorrow{text-align:center;color:#475569}
+#tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+#tiles div{border-radius:12px;padding:16px 4px;text-align:center;color:#fff;background:#0b3d2e}
+#tiles div:nth-child(1){background:#1f3155}
+#tiles div:nth-child(2){background:#f4d58a;color:#2b2205}
+#tiles div:nth-child(3){background:#8a3f2b}
+#tiles b{display:block;font-size:clamp(1.15rem,5.5vw,2rem);white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Windsor, ON Prayer Times</h1>
+    <p class="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</p>
+    <p lang="ar" dir="rtl">إِنَّ ٱلصَّلَوٰةَ كَانَتْ عَلَى ٱلْمُؤْمِنِينَ كِتَـٰبًا مَّوْقُوتًا</p>
+    <p class="translation">Verily, As-Salât (the prayer) is prescribed for the believers at specific times (4:103)</p>
+  </header>
+
+  <section class="card">
+    <h2>Windsor, ON Sun Times</h2>
+    <p id="day"></p>
+    <div id="tiles"></div>
+    <p id="tomorrow"></p>
+    <p id="status" aria-live="polite">Loading times…</p>
+  </section>
+
+  <section class="card">
+    <h2>Masjids &amp; Centers</h2>
+    <ul id="masjids"></ul>
+    <nav class="quick">
+      <a href="https://www.localprayer.com/jummah">Jumu’ah Times</a>
+      <a href="https://www.localprayer.com/maps">Masjid Maps</a>
+    </nav>
+  </section>
+
+  <footer>Copyright © 2026 Windsor, ON Prayer Times, localprayer.com. All rights reserved.</footer>
+</main>
+
+<script>
+// 1. Paste the sun times CSV link (ends in output=csv) between the quotes.
+const CSV_URL = "";
+
+// Used only while the link above is empty.
+const SAMPLE = [["Date","Imsak","Sunrise","Sunset"],
+  ["2026-12-25","6:27 AM","7:57 AM","5:08 PM"],
+  ["2026-12-26","6:27 AM","7:57 AM","5:09 PM"]];
+
+// 2. Edit the masjid list here.
+const MASJIDS = [
+  ["ISLAH Center","https://www.localprayer.com/islah"],
+  ["Al-Ber","https://masjidalbercom.github.io/PrayerTimes/"],
+  ["RCIC","https://centres.macnet.ca/rcic/"],
+  ["Pious Masjid","https://piousmosque.com"],
+  ["Lincoln","https://noorulislam.ca/"],
+  ["W.I.A","https://windsorislamicassociation.com/prayer-times"],
+  ["Al-Hijra","https://alhijramosque.com/"],
+  ["Ilm Institute","https://www.localprayer.com/lam"],
+  ["I.S.W.","https://iswindsor.ca/"],
+  ["Clear Islam","https://www.localprayer.com/tciw"]
+];
+
+const $ = id => document.getElementById(id);
+MASJIDS.forEach(([name,url]) => {
+  const a = Object.assign(document.createElement("a"), {textContent:name, href:url});
+  const li = document.createElement("li");
+  li.append(a); $("masjids").append(li);
+});
+
+// Current date and time in Windsor, whatever the visitor's device is set to
+function windsorNow(){
+  const p = {};
+  new Intl.DateTimeFormat("en-CA",{timeZone:"America/Toronto",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"})
+    .formatToParts(new Date()).forEach(x => p[x.type] = x.value);
+  return {date:`${p.year}-${p.month}-${p.day}`};
+}
+const label = (d,opts) => new Date(d+"T12:00:00").toLocaleDateString("en-CA",opts);
+
+function showTimes(data){
+  const today = windsorNow().date;
+  const rows = data.slice(1).filter(r => r[0]>=today).sort((a,b) => a[0].localeCompare(b[0]));
+  const now = rows.find(r => r[0]===today);
+  const next = rows.find(r => r[0]>today);
+  $("day").textContent = label(today,{weekday:"long",month:"long",day:"numeric"});
+  $("tiles").replaceChildren(...["Imsak","Sunrise","Sunset"].map((name,i) => {
+    const tile = document.createElement("div");
+    const time = document.createElement("b");
+    time.textContent = now?.[i+1] || "–";
+    tile.append(name, time);
+    return tile;
+  }));
+  $("tomorrow").textContent = next ? `${label(next[0],{weekday:"long"})}: Imsak ${next[1]}, Sunrise ${next[2]}, Sunset ${next[3]}` : "";
+  $("status").textContent = now ? "" : "Today’s times are not posted yet.";
+}
+
+if(CSV_URL){
+  fetch(CSV_URL)
+    .then(res => { if(!res.ok) throw new Error(res.status); return res.text(); })
+    .then(text => showTimes(text.trim().split(/\r?\n/).map(line => line.split(",").map(v => v.replace(/"/g,"").trim()))))
+    .catch(() => $("status").textContent = "Couldn’t load the times. Please refresh the page.");
+} else {
+  showTimes(SAMPLE);
+  $("status").textContent = "Sample times, not connected yet.";
+}
+</script>
+</body>
+</html>
