@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windsor Masjid Maps</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Source Sans 3",system-ui,sans-serif;background:#f3f5f4;color:#0f172a;padding:10px;line-height:1.4}
+main{max-width:520px;margin:auto;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #dde4e0}
+header{background:#0b3d2e;color:#fff;text-align:center;padding:20px;border-bottom:4px solid #c9a44c}
+h1{font-size:1.7rem}
+header a{color:#e6cd8a;font-weight:600}
+.sun,.jumah{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px;padding:12px}
+.sun div{background:#eef3f1;border-radius:10px;padding:10px 2px}
+.sun b{display:block;font-size:1.25rem}
+.jumah{background:#f6ecd0;margin:0 12px;border-radius:10px;font-size:1.15rem;align-items:center}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
+th,td{padding:13px 14px;text-align:right;border-bottom:1px solid #e6ebe8}
+th:first-child,td:first-child{text-align:left}
+thead th{color:#475569;font-size:.95rem}
+tbody th{font-size:1.15rem}
+td{font-size:1.35rem;font-weight:700}
+td+td{font-size:1.05rem;font-weight:400;color:#475569}
+tr.next{background:#0b3d2e;color:#fff}
+tr.next td+td{color:#d5e3dd}
+tr.next small{display:block;font-size:.8rem;font-weight:400;color:#e6cd8a}
+#status{text-align:center;padding:12px;color:#475569}
+header{padding:12px}h1{font-size:1.35rem}.home{display:block;text-align:left}
+/* Refreshed look */
+body{background:#eef2f0}
+main{border:0;border-radius:22px;box-shadow:0 8px 30px rgba(11,61,46,.12)}
+header{background:linear-gradient(160deg,#0b3d2e,#17604a);padding:12px 16px 18px}
+h1{font-size:1.6rem}
+#date{color:#e6cd8a}
+.home{color:#fff;text-decoration:none;font-size:.95rem}
+#count{text-align:center;padding:16px 12px 4px;color:#475569}
+#count b{display:block;font-size:2rem;line-height:1.15;color:#0b3d2e}
+.sun div{background:#1f3155;color:#fff;border-radius:14px;padding:12px 2px}
+.sun div:nth-child(2){background:#f4d58a;color:#2b2205}
+.sun div:nth-child(3){background:#8a3f2b}
+.sun b{white-space:nowrap}
+.jumah{border:1px solid #e6cd8a;background:#fbf5e3;border-radius:14px}
+.jumah b{display:block;font-size:1.25rem}
+table{border-collapse:separate;border-spacing:0 6px;padding:0 12px}
+thead th{border:0;padding:4px 14px}
+tbody th,td{background:#f4f7f5;border:0}
+tbody th{border-radius:12px 0 0 12px}
+tbody td:last-child{border-radius:0 12px 12px 0}
+tr.next th,tr.next td{background:#0b3d2e}
+td{white-space:nowrap}
+main{max-width:640px}
+iframe{display:block;width:100%;height:260px;border:0}
+#near{display:block;margin:12px auto;padding:10px 20px;border:0;border-radius:999px;background:#0b3d2e;color:#fff;font:600 1rem inherit;cursor:pointer}
+#list{list-style:none}
+#list li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid #e1e8e4}
+#list li.on{background:#e8efeb}
+.pick{flex:1;text-align:left;background:none;border:0;font:700 1.05rem inherit;color:#0f172a;cursor:pointer}
+.pick small{display:block;font-weight:400;color:#64748b}
+#list a{border:1px solid #0b3d2e;border-radius:999px;padding:7px 14px;color:#0b3d2e;font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <header><a class="home" href="./">‹ Home</a><h1>Masjid Maps</h1><p>Tap a name to see it on the map</p></header>
+  <iframe id="map" title="Map of the selected masjid" loading="lazy"></iframe>
+  <button id="near" type="button">Nearest to me</button>
+  <ul id="list"></ul>
+  <p id="status" aria-live="polite"></p>
+</main>
+<script>
+// Name, latitude, longitude
+const PLACES = [
+  ["WIA / Dominion Masjid",42.277228,-83.031897],
+  ["Al-Hijra",42.227541,-82.996826],
+  ["Al-Ber Masjid",42.302323,-83.027719],
+  ["ISLAH Center",42.29039,-83.078728],
+  ["Ilm Institute LaSalle",42.24707,-83.062882],
+  ["Pious Masjid",42.306793,-82.97497],
+  ["Islamic Society of Windsor (South)",42.252673,-82.968281],
+  ["RCIC",42.312176,-82.96131],
+  ["Lincoln Masjid",42.320982,-83.015906]
+].map(([name,lat,lng]) => ({name,lat,lng}));
+
+const $ = id => document.getElementById(id);
+function el(tag, text){ const e = document.createElement(tag); e.textContent = text || ""; return e; }
+function show(p, li){
+  $("map").src = `https://maps.google.com/maps?q=${p.lat},${p.lng}&z=15&output=embed`;
+  document.querySelectorAll("#list li").forEach(x => x.classList.toggle("on", x === li));
+}
+function render(){
+  $("list").replaceChildren(...PLACES.map(p => {
+    const li = el("li"), pick = el("button", p.name), go = el("a", "Directions");
+    pick.className = "pick"; pick.type = "button";
+    if(p.km !== undefined) pick.append(el("small", p.km.toFixed(1) + " km away, straight line"));
+    pick.onclick = () => show(p, li);
+    go.href = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
+    li.append(pick, go);
+    return li;
+  }));
+  show(PLACES[0], $("list").firstChild);
+}
+$("near").onclick = () => {
+  const fail = () => $("status").textContent = "Your location isn’t available. Choose a masjid from the list.";
+  if(!navigator.geolocation) return fail();
+  $("status").textContent = "Finding you…";
+  navigator.geolocation.getCurrentPosition(({coords}) => {
+    const rad = x => x*Math.PI/180;
+    PLACES.forEach(p => {
+      const a = Math.sin(rad(p.lat-coords.latitude)/2)**2 + Math.cos(rad(coords.latitude))*Math.cos(rad(p.lat))*Math.sin(rad(p.lng-coords.longitude)/2)**2;
+      p.km = 12742*Math.asin(Math.sqrt(a));
+    });
+    PLACES.sort((a,b) => a.km-b.km);
+    $("status").textContent = "";
+    render();
+  }, fail);
+};
+render();
+</script>
+</body>
+</html>
