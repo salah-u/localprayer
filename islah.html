@@ -28,11 +28,34 @@ tr.next td+td{color:#d5e3dd}
 tr.next small{display:block;font-size:.8rem;font-weight:400;color:#e6cd8a}
 #status{text-align:center;padding:12px;color:#475569}
 header{padding:12px}h1{font-size:1.35rem}.home{display:block;text-align:left}
+/* Refreshed look */
+body{background:#eef2f0}
+main{border:0;border-radius:22px;box-shadow:0 8px 30px rgba(11,61,46,.12)}
+header{background:linear-gradient(160deg,#0b3d2e,#17604a);padding:12px 16px 18px}
+h1{font-size:1.6rem}
+#date{color:#e6cd8a}
+.home{color:#fff;text-decoration:none;font-size:.95rem}
+#count{text-align:center;padding:16px 12px 4px;color:#475569}
+#count b{display:block;font-size:2rem;line-height:1.15;color:#0b3d2e}
+.sun div{background:#1f3155;color:#fff;border-radius:14px;padding:12px 2px}
+.sun div:nth-child(2){background:#f4d58a;color:#2b2205}
+.sun div:nth-child(3){background:#8a3f2b}
+.sun b{white-space:nowrap}
+.jumah{border:1px solid #e6cd8a;background:#fbf5e3;border-radius:14px}
+.jumah b{display:block;font-size:1.25rem}
+table{border-collapse:separate;border-spacing:0 6px;padding:0 12px}
+thead th{border:0;padding:4px 14px}
+tbody th,td{background:#f4f7f5;border:0}
+tbody th{border-radius:12px 0 0 12px}
+tbody td:last-child{border-radius:0 12px 12px 0}
+tr.next th,tr.next td{background:#0b3d2e}
+td{white-space:nowrap}
 </style>
 </head>
 <body>
 <main>
-  <header><a class="home" href="./">‹ Home</a><h1>ISLAH Center</h1><p id="date"></p><a href="https://www.localprayer.com/maps">View map</a></header>
+  <header><a class="home" href="./">‹ Home</a><h1>ISLAH Center</h1><p id="date"></p></header>
+  <div id="count" aria-live="polite"></div>
   <div class="sun" id="sun"></div>
   <div class="jumah" id="jumah" hidden></div>
   <table>
@@ -65,13 +88,19 @@ function render(){
 
   const j = find("Jumah");
   $("jumah").hidden = !j;
-  if(j) $("jumah").replaceChildren(...j.map((v,i) => el(i ? "span" : "strong", v)));
+  if(j) $("jumah").replaceChildren(el("strong","Jumu’ah"), ...j.slice(1).map((v,i) => {
+    const d = el("span", ["First","Second","Third"][i] || ""); d.append(el("b", v)); return d;
+  }));
 
   const prayers = ["Fajr","Dhuhr","Asr","Magrib","Isha"].map(find).filter(Boolean);
   const [h,m] = new Intl.DateTimeFormat("en-GB",{timeZone:"America/Toronto",hour:"2-digit",minute:"2-digit"}).format(new Date()).split(":");
   let next = prayers.findIndex(p => minutes(p[1]) > h*60 + +m);
   const tomorrow = next < 0; // after Isha, highlight tomorrow's Fajr
   if(tomorrow) next = 0;
+  const left = minutes(prayers[next]?.[tomorrow ? 2 : 1]) + (tomorrow ? 1440 : 0) - (h*60 + +m);
+  $("count").replaceChildren();
+  if(prayers[next] && left > 0) $("count").append(el("span", "Next prayer"), el("b", prayers[next][0]),
+    el("span", "in " + (left >= 60 ? Math.floor(left/60) + " h " : "") + left%60 + " min"));
   $("body").replaceChildren(...prayers.map((p,i) => {
     const tr = document.createElement("tr");
     const th = el("th", p[0]);
