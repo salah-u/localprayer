@@ -103,6 +103,15 @@ main>.card:nth-of-type(2) h2{margin-bottom:6px;font-size:1.05rem}
 .quick{margin-top:8px;gap:8px;grid-template-columns:1fr 1fr}
 .quick a{padding:9px 6px}
 footer{padding:4px 0 8px;font-size:.75rem}
+/* Compact sun times, taller wheel */
+main>.card:first-of-type{padding:8px 10px}
+#day{font-size:.85rem;line-height:1.2}
+#tiles{margin:4px 0;gap:6px}
+#tiles div{padding:4px 2px;font-size:.95rem;font-weight:600;line-height:1.2}
+#tiles b{font-size:clamp(1.2rem,5.5vw,1.5rem);font-weight:700}
+#tomorrow{font-size:.85rem;line-height:1.3}
+#masjids{height:192px;padding:72px 0}
+.wheel::before{top:76px}
 </style>
 </head>
 <body>
@@ -140,22 +149,22 @@ footer{padding:4px 0 8px;font-size:.75rem}
 const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT2ZqzQeUkgZVlRrRFcjEbL8446n3U_are-5OModAasbsBjtMIyUWNHUmfxXLIdE18Fwm51e4K5SA1y/pub?gid=2103702395&single=true&output=csv";
 
 // Used only while the link above is empty.
-const SAMPLE = [["Date","Fajr Begins","Sunrise","Sunset"],
+const SAMPLE = [["Date","Imsak","Sunrise","Sunset"],
   ["2026-12-25","6:27 AM","7:57 AM","5:08 PM"],
   ["2026-12-26","6:27 AM","7:57 AM","5:09 PM"]];
 
 // 2. Edit the masjid list here.
 const MASJIDS = [
   ["ISLAH Center","islah.html"],
-  ["Ilm Institute LaSalle","lam.html"],
-  ["Clear Islam","tciw.html"],
-  ["Dominion Masjid","https://windsorislamicassociation.com/prayer-times"],
-  ["Al-Hijra","https://alhijramosque.com/"],
-  ["ISW","https://iswindsor.ca/"],
   ["Al-Ber","https://masjidalbercom.github.io/PrayerTimes/"],
-  ["Lincoln Masjid","https://noorulislam.ca/"],
+  ["RCIC","https://centres.macnet.ca/rcic/"],
   ["Pious Masjid","https://piousmosque.com"],
-  ["RCIC","https://centres.macnet.ca/rcic/"]
+  ["Lincoln","https://noorulislam.ca/"],
+  ["W.I.A","https://windsorislamicassociation.com/prayer-times"],
+  ["Al-Hijra","https://alhijramosque.com/"],
+  ["Ilm Institute","lam.html"],
+  ["I.S.W.","https://iswindsor.ca/"],
+  ["Clear Islam","tciw.html"]
 ];
 
 const $ = id => document.getElementById(id);
@@ -195,6 +204,18 @@ wheel.addEventListener("scroll", () => {
   waiting = true;
   requestAnimationFrame(() => { pick(); curve(); waiting = false; });
 }, {passive:true});
+// Mouse wheel and trackpad: move one name at a time
+let resting = false;
+wheel.addEventListener("wheel", e => {
+  if(e.ctrlKey) return; // leave browser zoom alone
+  e.preventDefault();
+  if(resting || Math.abs(e.deltaY) < 4) return;
+  const to = Math.max(0, Math.min(items.length-1, selected + Math.sign(e.deltaY)));
+  wheel.scrollTo({top:to*48, behavior: still ? "auto" : "smooth"});
+  resting = true;
+  setTimeout(() => resting = false, 280);
+}, {passive:false});
+
 // Tapping a name above or below rolls to it; tapping the middle one opens it
 items.forEach((li,i) => li.firstChild.addEventListener("click", e => {
   if(i !== selected){ e.preventDefault(); wheel.scrollTo({top:i*48, behavior: still ? "auto" : "smooth"}); }
