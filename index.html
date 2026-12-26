@@ -89,7 +89,7 @@ a:focus-visible{outline-color:#c9a44c}
 
 <script>
 // 1. Paste the sun times CSV link (ends in output=csv) between the quotes.
-const CSV_URL = "";
+const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT2ZqzQeUkgZVlRrRFcjEbL8446n3U_are-5OModAasbsBjtMIyUWNHUmfxXLIdE18Fwm51e4K5SA1y/pub?gid=2103702395&single=true&output=csv";
 
 // Used only while the link above is empty.
 const SAMPLE = [["Date","Imsak","Sunrise","Sunset"],
@@ -126,9 +126,17 @@ function windsorNow(){
 }
 const label = (d,opts) => new Date(d+"T12:00:00").toLocaleDateString("en-CA",opts);
 
+// Accepts 1-Jan-26, 01-Jan-2026 or 2026-01-01
+function isoDate(text){
+  const m = /^(\d{1,2})[-\s]([A-Za-z]{3})[A-Za-z]*[-\s](\d{2}|\d{4})$/.exec(text || "");
+  if(!m) return text || "";
+  const month = "janfebmaraprmayjunjulaugsepoctnovdec".indexOf(m[2].toLowerCase())/3 + 1;
+  const year = m[3].length === 2 ? "20" + m[3] : m[3];
+  return `${year}-${String(month).padStart(2,"0")}-${m[1].padStart(2,"0")}`;
+}
 function showTimes(data){
   const today = windsorNow().date;
-  const rows = data.slice(1).filter(r => r[0]>=today).sort((a,b) => a[0].localeCompare(b[0]));
+  const rows = data.slice(1).map(r => [isoDate(r[0]), ...r.slice(1)]).filter(r => r[0]>=today).sort((a,b) => a[0].localeCompare(b[0]));
   const now = rows.find(r => r[0]===today);
   const next = rows.find(r => r[0]>today);
   $("day").textContent = label(today,{weekday:"long",month:"long",day:"numeric"});
