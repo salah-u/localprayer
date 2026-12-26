@@ -62,6 +62,23 @@ h1{font-size:1.3rem;letter-spacing:.01em;margin:0 0 4px}
 p[lang=ar]{font-size:clamp(1.15rem,4.2vw,1.5rem);line-height:2}
 p[lang=ar].bismillah{font-size:1rem;line-height:1.8}
 .translation{font-size:.85rem;margin-top:2px;max-width:none}
+/* Rolling selector */
+.wheel{position:relative;background:#f3f6f4;border-radius:14px}
+.wheel::before{content:"";position:absolute;left:8px;right:8px;top:96px;height:48px;background:#0b3d2e;border-radius:10px}
+#masjids{display:block;position:relative;height:240px;overflow-y:auto;scroll-snap-type:y mandatory;padding:96px 0;scrollbar-width:thin}
+#masjids li{height:48px;scroll-snap-align:center}
+#masjids li a{background:none;border:0;height:48px;padding:0;color:#64748b;font-size:1.05rem}
+#masjids li a:hover{background:none;color:#0b3d2e}
+#masjids li.on a{color:#fff;font-size:1.3rem}
+#open{display:block;margin-top:10px;text-align:center;padding:12px;border-radius:999px;background:#c9a44c;color:#14233b;font-weight:700;text-decoration:none}
+/* iPhone-style wheel */
+.wheel{background:#111214;border:0;border-radius:18px;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+.wheel::before{left:12px;right:12px;top:100px;height:40px;background:#2c2c2e;border:0;border-radius:9px;box-shadow:none}
+#masjids{scrollbar-width:none;overscroll-behavior:contain;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+#masjids::-webkit-scrollbar{display:none}
+#masjids li a,#masjids li a:hover{color:#8e8e93;font-weight:400;font-size:1.35rem;white-space:nowrap}
+#masjids li.on a{color:#fff;font-size:1.35rem}
+#open{background:#0b3d2e;color:#fff;border-radius:12px;box-shadow:none}
 </style>
 </head>
 <body>
@@ -82,8 +99,9 @@ p[lang=ar].bismillah{font-size:1rem;line-height:1.8}
   </section>
 
   <section class="card">
-    <h2>Windsor, On Masjids &amp; Centers</h2>
-    <ul id="masjids"></ul>
+    <h2>Windsor, ON Masjids &amp; Centers</h2>
+    <div class="wheel"><ul id="masjids"></ul></div>
+    <a id="open" href="#">Open</a>
     <nav class="quick">
       <a href="jummah.html">Jumu’ah Times</a>
       <a href="maps.html">Masjid Maps</a>
@@ -122,6 +140,43 @@ MASJIDS.forEach(([name,url]) => {
   const li = document.createElement("li");
   li.append(a); $("masjids").append(li);
 });
+
+// Rolling selector: the name in the middle is the selected one
+const wheel = $("masjids"), items = [...wheel.children];
+let selected = -1;
+function pick(){
+  const at = Math.max(0, Math.min(items.length-1, Math.round(wheel.scrollTop/48)));
+  if(at === selected) return;
+  selected = at;
+  items.forEach((li,i) => li.classList.toggle("on", i === selected));
+  const link = items[selected].firstChild;
+  $("open").href = link.getAttribute("href");
+  $("open").textContent = "Open " + link.textContent + " ›";
+}
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Wrap the names around a cylinder. Only transform and opacity change, which is cheap.
+const STEP = 20 * Math.PI / 180, RADIUS = 48 / STEP;
+function curve(){
+  if(still) return;
+  const middle = wheel.scrollTop / 48;
+  items.forEach((li,i) => {
+    const d = i - middle, a = li.firstChild.style;
+    a.visibility = Math.abs(d) > 4 ? "hidden" : "";
+    a.transform = `translateY(${RADIUS*Math.sin(d*STEP) - d*48}px) rotateX(${-d*20}deg)`;
+  });
+}
+let waiting = false;
+wheel.addEventListener("scroll", () => {
+  if(waiting) return;
+  waiting = true;
+  requestAnimationFrame(() => { pick(); curve(); waiting = false; });
+}, {passive:true});
+// Tapping a name above or below rolls to it; tapping the middle one opens it
+items.forEach((li,i) => li.firstChild.addEventListener("click", e => {
+  if(i !== selected){ e.preventDefault(); wheel.scrollTo({top:i*48, behavior: still ? "auto" : "smooth"}); }
+}));
+pick();
+curve();
 
 // Current date and time in Windsor, whatever the visitor's device is set to
 function windsorNow(){
