@@ -134,7 +134,6 @@ main>.card:first-of-type{padding:8px 10px}
   <section class="card">
     <h2>Windsor, ON Masjids &amp; Centers</h2>
     <div class="wheel"><ul id="masjids"></ul></div>
-    <a id="open" href="#">Open</a>
     <nav class="quick">
       <a href="jummah.html">Jumu’ah Times</a>
       <a href="maps.html">Masjid Maps</a>
@@ -182,9 +181,6 @@ function pick(){
   if(at === selected) return;
   selected = at;
   items.forEach((li,i) => li.classList.toggle("on", i === selected));
-  const link = items[selected].firstChild;
-  $("open").href = link.getAttribute("href");
-  $("open").textContent = "Open " + link.textContent + " ›";
 }
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // Wrap the names around a cylinder. Only transform and opacity change, which is cheap.
