@@ -140,7 +140,7 @@ footer{padding:4px 0 8px;font-size:.75rem}
 const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT2ZqzQeUkgZVlRrRFcjEbL8446n3U_are-5OModAasbsBjtMIyUWNHUmfxXLIdE18Fwm51e4K5SA1y/pub?gid=2103702395&single=true&output=csv";
 
 // Used only while the link above is empty.
-const SAMPLE = [["Date","Imsak","Sunrise","Sunset"],
+const SAMPLE = [["Date","Fajr Begins","Sunrise","Sunset"],
   ["2026-12-25","6:27 AM","7:57 AM","5:08 PM"],
   ["2026-12-26","6:27 AM","7:57 AM","5:09 PM"]];
 
@@ -225,14 +225,14 @@ function showTimes(data){
   const now = rows.find(r => r[0]===today);
   const next = rows.find(r => r[0]>today);
   $("day").textContent = label(today,{weekday:"long",month:"long",day:"numeric"});
-  $("tiles").replaceChildren(...["Imsak","Sunrise","Sunset"].map((name,i) => {
+  $("tiles").replaceChildren(...["Fajr Begins","Sunrise","Sunset"].map((name,i) => {
     const tile = document.createElement("div");
     const time = document.createElement("b");
     time.textContent = now?.[i+1] || "–";
     tile.append(name, time);
     return tile;
   }));
-  $("tomorrow").textContent = next ? `${label(next[0],{weekday:"long"})}: Imsak ${next[1]}, Sunrise ${next[2]}, Sunset ${next[3]}` : "";
+  $("tomorrow").textContent = next ? `${label(next[0],{weekday:"long"})}: Fajr Begins ${next[1]}, Sunrise ${next[2]}, Sunset ${next[3]}` : "";
   $("status").textContent = now ? "" : "Today’s times are not posted yet.";
 }
 
