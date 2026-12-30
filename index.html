@@ -14,7 +14,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;b
 main{max-width:780px;margin:auto}
 header,.card{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 10px rgba(15,23,42,.05);padding:20px;margin-bottom:18px}
 header{text-align:center;padding:28px 20px 24px}
-<img src="Logo.png" alt="" style="display:block;height:48px;margin:0 auto 6px">
 h1{font-size:1.65rem;color:var(--green);margin-bottom:14px}
 p[lang=ar]{font-size:1.35rem;line-height:1.9;margin-bottom:6px}
 p[lang=ar].bismillah{font-size:1.05rem;color:var(--muted)}
@@ -130,11 +129,13 @@ main>.card:first-of-type .sunhead h2{margin:0;font-size:1.05rem}
 .quick a:last-child{background:#8a3f2b}
 .quick a:hover{filter:brightness(1.15)}
 .quick a::after{content:"›";margin-left:8px;color:#f4d58a;font-size:1.25rem;line-height:1}
+.all{display:block;margin-top:10px;padding:12px;border-radius:999px;background:#c9a44c;color:#10251d;text-align:center;font-weight:700;font-size:1.05rem;text-decoration:none}
 </style>
 </head>
 <body>
 <main>
   <header>
+    <img src="logo.png" onerror="this.onerror=null;this.src='Logo.png'" alt="" width="56" height="56" style="display:block;margin:0 auto 6px;border:2px solid #c9a44c;border-radius:50%;object-fit:cover">
     <h1>Windsor, ON Prayer Times</h1>
     <p class="bismillah" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</p>
     <p lang="ar" dir="rtl">إِنَّ ٱلصَّلَوٰةَ كَانَتْ عَلَى ٱلْمُؤْمِنِينَ كِتَـٰبًا مَّوْقُوتًا</p>
@@ -154,11 +155,13 @@ main>.card:first-of-type .sunhead h2{margin:0;font-size:1.05rem}
       <a href="jummah.html">Jumu’ah Times</a>
       <a href="maps.html">Masjid Maps</a>
     </nav>
+    <a class="all" href="masjids.html">All Masjids ›</a>
   </section>
 
   <footer>Copyright © 2026 Windsor, ON Prayer Times, localprayer.com. All rights reserved.</footer>
 </main>
 
+<script src="masjids.js"></script>
 <script>
 // 1. Paste the sun times CSV link (ends in output=csv) between the quotes.
 const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT2ZqzQeUkgZVlRrRFcjEbL8446n3U_are-5OModAasbsBjtMIyUWNHUmfxXLIdE18Fwm51e4K5SA1y/pub?gid=2103702395&single=true&output=csv";
@@ -168,19 +171,7 @@ const SAMPLE = [["Date","Fajr Begins","Sunrise","Sunset"],
   ["2026-12-25","6:27 AM","7:57 AM","5:08 PM"],
   ["2026-12-26","6:27 AM","7:57 AM","5:09 PM"]];
 
-// 2. Edit the masjid list here.
-const MASJIDS = [
-  ["ISLAH Center","islah.html"],
-  ["Ilm Institute LaSalle","lam.html"],
-  ["Clear Islam","tciw.html"],
-  ["Dominion Masjid","https://windsorislamicassociation.com/prayer-times"],
-  ["Al-Hijra","https://alhijramosque.com/"],
-  ["ISW","https://iswindsor.ca/"],
-  ["Al-Ber","https://masjidalbercom.github.io/PrayerTimes/"],
-  ["Lincoln Masjid","https://noorulislam.ca/"],
-  ["Pious Masjid","https://piousmosque.com"],
-  ["RCIC","https://centres.macnet.ca/rcic/"]
-];
+// 2. The masjid list is in masjids.js
 
 const $ = id => document.getElementById(id);
 MASJIDS.forEach(([name,url]) => {
