@@ -17,19 +17,29 @@ h1{font-size:1.5rem}
 ul{list-style:none;margin-top:12px}
 li a{display:flex;justify-content:space-between;background:#fff;border:1px solid #dde4e0;border-radius:12px;padding:15px 16px;margin-bottom:8px;color:#0b3d2e;font-size:1.2rem;font-weight:700;text-decoration:none}
 li a::after{content:"›";color:#a8842f}
+h2{font-size:1.05rem;color:#475569;margin:18px 4px 8px}
+ul{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:0}
+li a{height:100%;margin:0;align-items:center;gap:8px;min-height:64px;padding:12px 14px;font-size:1.1rem}
+#local a{background:#0b3d2e;border-color:#0b3d2e;color:#fff}
+#local a::after{color:#e6cd8a}
+@media(max-width:340px){ul{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main>
   <header><a href="./">‹ Home</a><h1>Masjids &amp; Centers</h1></header>
-  <ul id="list"></ul>
+  <h2>Times on localprayer.com</h2>
+  <ul id="local"></ul>
+  <h2>Masjid websites</h2>
+  <ul id="external"></ul>
 </main>
 <script src="masjids.js"></script>
 <script>
-MASJIDS.forEach(([name,url]) => {
+// Sorted A to Z; links starting with http go in the websites group
+[...MASJIDS].sort((a,b) => a[0].localeCompare(b[0])).forEach(([name,url]) => {
   const li = document.createElement("li");
   li.append(Object.assign(document.createElement("a"), {textContent:name, href:url}));
-  document.getElementById("list").append(li);
+  document.getElementById(url.startsWith("http") ? "external" : "local").append(li);
 });
 </script>
 </body>
