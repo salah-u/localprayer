@@ -135,6 +135,9 @@ header{padding:6px 12px 8px}
 header p[lang=ar].bismillah{line-height:1.6}
 header p[lang=ar]{line-height:1.8}
 .translation{margin-top:0;line-height:1.35}
+/* Tomorrow: label above, time below */
+#tiles small{line-height:1.25}
+#tiles small span{display:block;font-size:1.1em;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -259,7 +262,9 @@ function showTimes(data){
     tile.append(name, time);
     if(next){
       const later = document.createElement("small");
-      later.textContent = "Tomorrow " + next[i+1];
+      const when = document.createElement("span");
+      when.textContent = next[i+1];
+      later.append("Tomorrow", when);
       tile.append(later);
     }
     return tile;
