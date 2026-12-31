@@ -3,120 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ilm Institute Prayer Times</title>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Source Sans 3",system-ui,sans-serif;background:#f3f5f4;color:#0f172a;padding:10px;line-height:1.4}
-main{max-width:520px;margin:auto;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #dde4e0}
-header{background:#0b3d2e;color:#fff;text-align:center;padding:20px;border-bottom:4px solid #c9a44c}
-h1{font-size:1.7rem}
-header a{color:#e6cd8a;font-weight:600}
-.sun,.jumah{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px;padding:12px}
-.sun div{background:#eef3f1;border-radius:10px;padding:10px 2px}
-.sun b{display:block;font-size:1.25rem}
-.jumah{background:#f6ecd0;margin:0 12px;border-radius:10px;font-size:1.15rem;align-items:center}
-table{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
-th,td{padding:13px 14px;text-align:right;border-bottom:1px solid #e6ebe8}
-th:first-child,td:first-child{text-align:left}
-thead th{color:#475569;font-size:.95rem}
-tbody th{font-size:1.15rem}
-td{font-size:1.35rem;font-weight:700}
-td+td{font-size:1.05rem;font-weight:400;color:#475569}
-tr.next{background:#0b3d2e;color:#fff}
-tr.next td+td{color:#d5e3dd}
-tr.next small{display:block;font-size:.8rem;font-weight:400;color:#e6cd8a}
-#status{text-align:center;padding:12px;color:#475569}
-header{padding:12px}h1{font-size:1.35rem}.home{display:block;text-align:left}
-/* Refreshed look */
-body{background:#eef2f0}
-main{border:0;border-radius:22px;box-shadow:0 8px 30px rgba(11,61,46,.12)}
-header{background:linear-gradient(160deg,#0b3d2e,#17604a);padding:12px 16px 18px}
-h1{font-size:1.6rem}
-#date{color:#e6cd8a}
-.home{color:#fff;text-decoration:none;font-size:.95rem}
-#count{text-align:center;padding:16px 12px 4px;color:#475569}
-#count b{display:block;font-size:2rem;line-height:1.15;color:#0b3d2e}
-.sun div{background:#1f3155;color:#fff;border-radius:14px;padding:12px 2px}
-.sun div:nth-child(2){background:#f4d58a;color:#2b2205}
-.sun div:nth-child(3){background:#8a3f2b}
-.sun b{white-space:nowrap}
-.jumah{border:1px solid #e6cd8a;background:#fbf5e3;border-radius:14px}
-.jumah b{display:block;font-size:1.25rem}
-table{border-collapse:separate;border-spacing:0 6px;padding:0 12px}
-thead th{border:0;padding:4px 14px}
-tbody th,td{background:#f4f7f5;border:0}
-tbody th{border-radius:12px 0 0 12px}
-tbody td:last-child{border-radius:0 12px 12px 0}
-tr.next th,tr.next td{background:#0b3d2e}
-td{white-space:nowrap}
-</style>
-<link rel="stylesheet" href="theme.css">
-<style>#sun{display:none}#jumah{margin-top:14px}</style>
+<title>Ilm Institute of LaSalle Prayer Times</title>
+<link rel="icon" type="image/png" href="Favi.png">
+<link rel="stylesheet" href="prayer.css">
 </head>
-<body>
-<main>
-  <header><a class="home" href="./">‹ Home</a><h1>Ilm Institute of LaSalle</h1><p id="date"></p></header>
-  <div id="count" aria-live="polite"></div>
-  <div class="sun" id="sun"></div>
-      <table>
-    <thead><tr><th>Prayer</th><th>Today</th><th>Tomorrow</th></tr></thead>
-    <tbody id="body"></tbody>
-  </table>
-  <p id="status" aria-live="polite">Loading times…</p>
-</main>
-<script>
-const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT2ZqzQeUkgZVlRrRFcjEbL8446n3U_are-5OModAasbsBjtMIyUWNHUmfxXLIdE18Fwm51e4K5SA1y/pub?gid=1527014244&single=true&output=csv";
-
-const $ = id => document.getElementById(id);
-function el(tag, text){ const e = document.createElement(tag); e.textContent = text; return e; }
-function minutes(t){
-  const m = /(\d{1,2}):(\d{2}).*?([AP])/i.exec(t || "");
-  return m ? (m[1]%12 + (m[3].toUpperCase()==="P" ? 12 : 0))*60 + +m[2] : -1;
-}
-let data;
-function render(){
-  const rows = data.map(r => r.map(v => String(v).trim()).filter(Boolean));
-  const find = name => rows.find(r => r[0]?.toLowerCase() === name)?.[1];
-  const after = name => rows.find(r => r[0]?.toLowerCase() === name)?.[2];
-  $("date").textContent = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Toronto",weekday:"long",month:"long",day:"numeric"}).format(new Date());
-
-  $("sun").replaceChildren(...[["Fajr Begins","imsak"],["Sunrise","sunrise"],["Sunset","sunset"]].map(([name,key]) => {
-    const d = el("div", name); d.append(el("b", find(key) || (key === "imsak" && find("fajr begins")) || "–")); return d;
-  }));
-
-  const prayers = [["Fajr","fajr"],["Dhuhr","duhr"],["Asr","asr"],["Sunset","sunset"],["Isha","isha"]]
-    .map(([name,key]) => [name, find(key), after(key)]).filter(p => p[1]);
-  const [h,m] = new Intl.DateTimeFormat("en-GB",{timeZone:"America/Toronto",hour:"2-digit",minute:"2-digit"}).format(new Date()).split(":");
-  const now = h*60 + +m;
-  const next = prayers.findIndex(p => minutes(p[1]) > now);
-
-  $("count").replaceChildren();
-  if(next >= 0){
-    const left = minutes(prayers[next][1]) - now;
-    $("count").append(el("span","Next"), el("b", prayers[next][0]),
-      el("span", "in " + (left >= 60 ? Math.floor(left/60) + " h " : "") + left%60 + " min"));
-  }
-  $("body").replaceChildren(...prayers.map((p,i) => {
-    const tr = document.createElement("tr");
-    if(i === next) tr.className = "next";
-    tr.append(el("th", p[0]), el("td", p[1]), el("td", p[2] || "–"));
-    return tr;
-  }));
-
-  const day = new Intl.DateTimeFormat("en-US",{timeZone:"America/Toronto",month:"short",day:"numeric"}).format(new Date()).replace(" ","-");
-  $("status").textContent = !prayers.length ? "No prayer times found."
-    : !rows.some(r => r.includes(day)) ? "These times may be out of date. Please confirm with the masjid." : "";
-}
-function load(){
-  fetch(CSV_URL, {cache:"no-store"})
-    .then(res => { if(!res.ok) throw new Error(res.status); return res.text(); })
-    .then(text => { data = text.split(/\r?\n/).map(line => line.split(",").map(v => v.replace(/"/g,""))); render(); })
-    .catch(() => $("status").textContent = "Couldn’t load the latest times. Please refresh the page.");
-}
-load();
-setInterval(load, 300000); // re-read the sheet every 5 minutes
-
-</script>
+<body data-name="Ilm Institute of LaSalle" data-jumah="Ilm Institute"
+  data-csv="https://docs.google.com/spreadsheets/d/e/2PACX-1vT2ZqzQeUkgZVlRrRFcjEbL8446n3U_are-5OModAasbsBjtMIyUWNHUmfxXLIdE18Fwm51e4K5SA1y/pub?gid=1527014244&amp;single=true&amp;output=csv">
+<main></main>
+<script src="prayer.js"></script>
 </body>
 </html>

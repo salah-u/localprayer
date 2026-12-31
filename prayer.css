@@ -1,0 +1,20 @@
+/* Design for all three prayer pages */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#efe9da;color:#0f172a;padding:10px;line-height:1.4}
+main{max-width:520px;margin:auto;background:#fff;border:2px solid #c9a44c;border-radius:24px;overflow:hidden;text-align:center;padding-bottom:8px}
+[hidden]{display:none!important}
+.sky{height:110px;text-align:left;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 70' preserveAspectRatio='xMidYMax meet'><path fill='%23fff' d='M0 70V58H40V24H37V20H41L45 6L49 20H53V24H50V58H100V52Q100 36 122 32Q144 36 144 52V56H150V46Q150 22 200 10Q250 22 250 46V56H256V52Q256 36 278 32Q300 36 300 52V58H350V24H347V20H351L355 6L359 20H363V24H360V58H400V70Z'/><path fill='%23e6cd8a' d='M203 0a5 5 0 1 0 0 9a4 4 0 1 1 0-9z'/></svg>") center bottom/100% 80px no-repeat,linear-gradient(#06261d,#14583f)}
+.sky a{display:inline-block;padding:10px 14px;color:#fff;text-decoration:none}
+h1{font-family:Georgia,serif;font-size:1.8rem;color:#0b3d2e}
+#date{color:#8a6d1f;font-weight:700}
+#jumah{display:flex;justify-content:space-around;align-items:center;margin:12px 12px 0;padding:10px;background:#fbf5e3;border:1px solid #c9a44c;border-radius:14px;font-size:1.15rem}
+table{width:100%;border-collapse:separate;border-spacing:0 6px;padding:6px 10px 0;font-variant-numeric:tabular-nums}
+th,td{padding:12px;text-align:right}
+th:first-child{text-align:left}
+thead th{padding-block:2px;font-size:.95rem;color:#0b3d2e}
+tbody th,td{background:#f7f3e8;font-size:1.15rem}
+tbody th{border-radius:12px 0 0 12px}
+td{font-weight:700;white-space:nowrap}
+td+td{font-weight:400;border-radius:0 12px 12px 0}
+tr.next th,tr.next td{background:#0b3d2e;color:#fff}
+#status{padding:0 12px;color:#475569}
