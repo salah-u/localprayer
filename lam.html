@@ -58,8 +58,7 @@ td{white-space:nowrap}
   <header><a class="home" href="./">‹ Home</a><h1>Ilm Institute of LaSalle</h1><p id="date"></p></header>
   <div id="count" aria-live="polite"></div>
   <div class="sun" id="sun"></div>
-  <div class="jumah" id="jumah" hidden></div>
-    <table>
+      <table>
     <thead><tr><th>Prayer</th><th>Today</th><th>Tomorrow</th></tr></thead>
     <tbody id="body"></tbody>
   </table>
@@ -117,22 +116,6 @@ function load(){
 load();
 setInterval(load, 300000); // re-read the sheet every 5 minutes
 
-// Jumu'ah times come from the Jumu'ah tab
-const JUMAH_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT2ZqzQeUkgZVlRrRFcjEbL8446n3U_are-5OModAasbsBjtMIyUWNHUmfxXLIdE18Fwm51e4K5SA1y/pub?gid=974862201&single=true&output=csv";
-fetch(JUMAH_URL, {cache:"no-store"})
-  .then(res => { if(!res.ok) throw new Error(res.status); return res.text(); })
-  .then(text => {
-    const cell = /Ilm Institute[^,]*,[^,]*,("[^"]*"|[^,\r\n]*)/i.exec(text)?.[1].replace(/"/g,"").trim();
-    if(!cell) return;
-    const times = cell.split(/\r?\n/).map(line => line.replace(/^.*-/,"").trim()).filter(Boolean);
-    $("jumah").replaceChildren(el("strong","Jumu’ah"), ...times.map((t,i) => {
-      const d = el("span", times.length > 1 ? ["First","Second","Third"][i] : "Time");
-      d.append(el("b", /[ap]m/i.test(t) ? t : t + " PM"));
-      return d;
-    }));
-    $("jumah").hidden = false;
-  })
-  .catch(() => {});
 </script>
 </body>
 </html>
