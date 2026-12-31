@@ -20,8 +20,6 @@ li a::after{content:"›";color:#a8842f}
 h2{font-size:1.05rem;color:#475569;margin:18px 4px 8px}
 ul{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:0}
 li a{height:100%;margin:0;align-items:center;gap:8px;min-height:64px;padding:12px 14px;font-size:1.1rem}
-#local a{background:#0b3d2e;border-color:#0b3d2e;color:#fff}
-#local a::after{color:#e6cd8a}
 @media(max-width:340px){ul{grid-template-columns:1fr}}
 /* Centred tiles */
 h2{text-align:center}
@@ -34,18 +32,15 @@ li:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50%
 <body>
 <main>
   <header><a href="./">‹ Home</a><h1>Masjids &amp; Centers</h1></header>
-  <h2>Times on localprayer.com</h2>
-  <ul id="local"></ul>
-  <h2>Masjid websites</h2>
-  <ul id="external"></ul>
+  <ul id="list"></ul>
 </main>
 <script src="masjids.js"></script>
 <script>
-// Sorted A to Z; links starting with http go in the websites group
+// Sorted A to Z
 [...MASJIDS].sort((a,b) => a[0].localeCompare(b[0])).forEach(([name,url]) => {
   const li = document.createElement("li");
   li.append(Object.assign(document.createElement("a"), {textContent:name, href:url}));
-  document.getElementById(url.startsWith("http") ? "external" : "local").append(li);
+  document.getElementById("list").append(li);
 });
 </script>
 </body>
