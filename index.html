@@ -138,6 +138,11 @@ header p[lang=ar]{line-height:1.8}
 /* Tomorrow: label above, time below */
 #tiles small{line-height:1.25}
 #tiles small span{display:block;font-size:1.1em;white-space:nowrap}
+/* All Masjids and Qiblah side by side */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.pair .all{display:flex;align-items:center;justify-content:center;margin:0;padding:12px 6px;font-size:1rem;color:#fff}
+.pair .all:first-child{background:#0f6674}
+.pair .all:last-child{background:#5b3a6e}
 </style>
 </head>
 <body>
@@ -161,7 +166,10 @@ header p[lang=ar]{line-height:1.8}
       <a href="jummah.html">Jumu’ah Times</a>
       <a href="maps.html">Masjid Maps</a>
     </nav>
-    <a class="all" href="masjids.html">All Masjids ›</a>
+    <div class="pair">
+      <a class="all" href="masjids.html">All Masjids ›</a>
+      <a class="all" href="https://qiblafinder.withgoogle.com/">Qiblah Direction ›</a>
+    </div>
   </section>
 
   <footer>Copyright © 2026 Windsor, ON Prayer Times, localprayer.com. All rights reserved.</footer>
