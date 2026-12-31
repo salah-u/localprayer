@@ -1,0 +1,11 @@
+/* Masjid theme for the prayer pages */
+body{background:#efe9da url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='none' stroke='%23c9a44c' stroke-opacity='.22'><path d='M11 11h22v22H11zM22 6l16 16-16 16L6 22z'/></svg>")}
+main{border:2px solid #c9a44c;border-radius:28px;background:#fff}
+header{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='none' stroke='%23c9a44c' stroke-opacity='.22'><path d='M11 11h22v22H11zM22 6l16 16-16 16L6 22z'/></svg>"),linear-gradient(#06261d,#14583f);border:0;padding:14px 16px 0}
+header::after{content:"";display:block;margin:6px -16px -1px;aspect-ratio:400/70;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 70'><path fill='%23ffffff' d='M0 70V58H40V24H37V20H41L45 6L49 20H53V24H50V58H100V52Q100 36 122 32Q144 36 144 52V56H150V46Q150 22 200 10Q250 22 250 46V56H256V52Q256 36 278 32Q300 36 300 52V58H350V24H347V20H351L355 6L359 20H363V24H360V58H400V70Z'/><path fill='%23e6cd8a' d='M203 0a5 5 0 1 0 0 9a4 4 0 1 1 0-9z'/></svg>") center/100% 100% no-repeat}
+h1{font-family:"Amiri",Georgia,serif;font-size:1.9rem;color:#fff}
+.jumah{border:2px solid #c9a44c;border-radius:40px 40px 14px 14px}
+tbody th::before{content:"۞";color:#c9a44c;margin-right:8px}
+tbody th,td{background:#f7f3e8}
+tr.next th,tr.next td{background:#0b3d2e}
+thead th{color:#0b3d2e}
