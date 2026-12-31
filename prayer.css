@@ -18,3 +18,5 @@ td{font-weight:700;white-space:nowrap}
 td+td{font-weight:400;border-radius:0 12px 12px 0}
 tr.next th,tr.next td{background:#0b3d2e;color:#fff}
 #status{padding:0 12px;color:#475569}
+.home{display:block;margin:10px 12px 6px;padding:14px;border-radius:999px;background:#0b3d2e;color:#fff;font-size:1.15rem;font-weight:700;text-decoration:none}
+#status:empty{display:none}
