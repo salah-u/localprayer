@@ -7,6 +7,22 @@
 <link rel="icon" type="image/png" href="Favi.png">
 <link rel="apple-touch-icon" href="Favi.png">
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+/* Prayer atmosphere background */
+body{background:#0a1a33}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' fill='%23041612'%3E%3Cpath d='M0 88H400V100H0z M150 90V62H160C150 38 185 30 198 20V10H202V20C215 30 250 38 240 62H250V90z M95 90V70H105C100 52 120 48 125 40C130 48 150 52 145 70V90z M255 90V70C250 52 270 48 275 40C280 48 300 52 295 70H305V90z M62 90V30L67 14L72 30V90z M328 90V30L333 14L338 30V90z M58 46H76V50H58z M324 46H342V50H324z'/%3E%3C/svg%3E") center bottom/min(100%,780px) auto no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23f4d58a' d='M30 4a22 22 0 1 0 14 36A18 18 0 0 1 30 4z'/%3E%3C/svg%3E") right 6% top 14px/34px no-repeat,
+    radial-gradient(1.5px 1.5px at 20px 30px,#fff 50%,transparent 52%) 0 0/130px 170px,
+    radial-gradient(1px 1px at 90px 110px,#cfe0ff 50%,transparent 52%) 0 0/170px 210px,
+    linear-gradient(#0a1a33 0%,#12344a 40%,#1d5a50 65%,#c98a54 92%,#e6b873 100%);
+}
+main{padding-bottom:90px}
+header{background:transparent;border-bottom:1px solid rgba(201,164,76,.6);border-radius:0}
+.card{background:rgba(255,255,255,.95);border:1px solid rgba(201,164,76,.55);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+footer{color:#fff;text-shadow:0 1px 3px #000}
+  
 <style>
 :root{--ink:#0f172a;--green:#065f46;--muted:#475569;--line:#e2e8f0}
 *{box-sizing:border-box;margin:0;padding:0}
