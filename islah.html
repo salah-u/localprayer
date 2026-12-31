@@ -82,9 +82,9 @@ function render(){
   const now = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Toronto",weekday:"long",month:"long",day:"numeric"}).format(new Date());
   $("date").textContent = now;
 
-  const s = rows.findIndex(r => r[0]?.toLowerCase() === "Fajr Begins");
+  const s = rows.findIndex(r => /^(imsak|fajr begins)$/i.test(r[0]));
   $("sun").replaceChildren(...(s < 0 ? [] : rows[s].map((name,i) => {
-    const d = el("div", name); d.append(el("b", rows[s+1]?.[i] || "–")); return d;
+    const d = el("div", /imsak/i.test(name) ? "Fajr Begins" : name); d.append(el("b", rows[s+1]?.[i] || "–")); return d;
   })));
 
   const j = find("Jumah");

@@ -9,3 +9,6 @@ tbody th::before{content:"۞";color:#c9a44c;margin-right:8px}
 tbody th,td{background:#f7f3e8}
 tr.next th,tr.next td{background:#0b3d2e}
 thead th{color:#0b3d2e}
+/* Same layout on every prayer page */
+#count,tr.next small{display:none}
+.sun{padding-top:14px}
