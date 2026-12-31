@@ -12,3 +12,11 @@ thead th{color:#0b3d2e}
 /* Same layout on every prayer page */
 #count,tr.next small{display:none}
 .sun{padding-top:14px}
+/* Tidier layout */
+[hidden],.sun:empty{display:none!important}
+header::after{aspect-ratio:400/52;margin-top:0}
+.jumah{margin-top:14px}
+td+td{font-size:1.15rem;color:#334155}
+tr.next td+td{color:#fff}
+table{margin-bottom:6px}
+#status:empty{display:none}
