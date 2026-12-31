@@ -5,10 +5,11 @@ const PRAYERS = [["Fajr","fajr"],["Dhuhr","dhuhr","duhr","zuhr"],["Asr","asr"],[
 
 const main = document.querySelector("main"), page = document.body.dataset;
 const $ = id => document.getElementById(id);
-main.innerHTML = `<div class="sky"><a href="./">‹ Home</a></div>
+main.innerHTML = `<div class="sky"></div>
   <h1></h1><p id="date"></p><div id="jumah" hidden></div>
   <table><thead><tr><th>Prayer</th><th>Today</th><th>Tomorrow</th></tr></thead><tbody id="body"></tbody></table>
-  <p id="status">Loading times…</p>`;
+  <p id="status">Loading times…</p>
+  <a class="home" href="./">‹ Back to Home</a>`;
 main.querySelector("h1").textContent = page.name;
 const inWindsor = opts => new Intl.DateTimeFormat("en-CA",{timeZone:"America/Toronto",...opts}).format(new Date());
 
