@@ -58,8 +58,9 @@ td{white-space:nowrap}
   <header><a class="home" href="./">‹ Home</a><h1>Ilm Institute of LaSalle</h1><p id="date"></p></header>
   <div id="count" aria-live="polite"></div>
   <div class="sun" id="sun"></div>
+  <div class="jumah" id="jumah" hidden></div>
     <table>
-    <thead><tr><th>Prayer</th><th>Iqamah</th></tr></thead>
+    <thead><tr><th>Prayer</th><th>Today</th><th>Tomorrow</th></tr></thead>
     <tbody id="body"></tbody>
   </table>
   <p id="status" aria-live="polite">Loading times…</p>
@@ -77,6 +78,7 @@ let data;
 function render(){
   const rows = data.map(r => r.map(v => String(v).trim()).filter(Boolean));
   const find = name => rows.find(r => r[0]?.toLowerCase() === name)?.[1];
+  const after = name => rows.find(r => r[0]?.toLowerCase() === name)?.[2];
   $("date").textContent = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Toronto",weekday:"long",month:"long",day:"numeric"}).format(new Date());
 
   $("sun").replaceChildren(...[["Fajr Begins","imsak"],["Sunrise","sunrise"],["Sunset","sunset"]].map(([name,key]) => {
@@ -84,7 +86,7 @@ function render(){
   }));
 
   const prayers = [["Fajr","fajr"],["Dhuhr","duhr"],["Asr","asr"],["Sunset","sunset"],["Isha","isha"]]
-    .map(([name,key]) => [name, find(key)]).filter(p => p[1]);
+    .map(([name,key]) => [name, find(key), after(key)]).filter(p => p[1]);
   const [h,m] = new Intl.DateTimeFormat("en-GB",{timeZone:"America/Toronto",hour:"2-digit",minute:"2-digit"}).format(new Date()).split(":");
   const now = h*60 + +m;
   const next = prayers.findIndex(p => minutes(p[1]) > now);
@@ -98,7 +100,7 @@ function render(){
   $("body").replaceChildren(...prayers.map((p,i) => {
     const tr = document.createElement("tr");
     if(i === next) tr.className = "next";
-    tr.append(el("th", p[0]), el("td", p[1]));
+    tr.append(el("th", p[0]), el("td", p[1]), el("td", p[2] || "–"));
     return tr;
   }));
 
@@ -114,6 +116,23 @@ function load(){
 }
 load();
 setInterval(load, 300000); // re-read the sheet every 5 minutes
+
+// Jumu'ah times come from the Jumu'ah tab
+const JUMAH_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT2ZqzQeUkgZVlRrRFcjEbL8446n3U_are-5OModAasbsBjtMIyUWNHUmfxXLIdE18Fwm51e4K5SA1y/pub?gid=974862201&single=true&output=csv";
+fetch(JUMAH_URL, {cache:"no-store"})
+  .then(res => { if(!res.ok) throw new Error(res.status); return res.text(); })
+  .then(text => {
+    const cell = /Ilm Institute[^,]*,[^,]*,("[^"]*"|[^,\r\n]*)/i.exec(text)?.[1].replace(/"/g,"").trim();
+    if(!cell) return;
+    const times = cell.split(/\r?\n/).map(line => line.replace(/^.*-/,"").trim()).filter(Boolean);
+    $("jumah").replaceChildren(el("strong","Jumu’ah"), ...times.map((t,i) => {
+      const d = el("span", times.length > 1 ? ["First","Second","Third"][i] : "Time");
+      d.append(el("b", /[ap]m/i.test(t) ? t : t + " PM"));
+      return d;
+    }));
+    $("jumah").hidden = false;
+  })
+  .catch(() => {});
 </script>
 </body>
 </html>
