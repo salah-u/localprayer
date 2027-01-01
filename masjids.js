@@ -3,7 +3,7 @@ const MASJIDS = [
   ["ISLAH Center","islah.html"],
   ["Ilm Institute LaSalle","lam.html"],
   ["Clear Islam","tciw.html"],
-  ["Dominion Masjid","https://windsorislamicassociation.com/prayer-times"],
+  ["Dominion Masjid","wia.html"],
   ["Al-Hijra","https://alhijramosque.com/"],
   ["Tarbiyah Centre (ISW)","isw.html"],
   ["Al-Ber","https://masjidalbercom.github.io/PrayerTimes/"],
